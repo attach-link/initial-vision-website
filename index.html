@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Initial Vision — Every Step, Gently Seen</title>
+  <meta name="description" content="Initial Vision creates warm, human-centered robotic cats, guide dogs, and humanoid companions that help blind and low-vision people move through the world with independence and dignity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Initial Vision Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <path d="M4 21C8.8 12.2 14.5 9 20 9C25.5 9 31.2 12.2 36 21C31.2 28.8 25.5 31 20 31C14.5 31 8.8 28.8 4 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="20" r="5.5" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+          <circle cx="20" cy="20" r="2.2" fill="var(--accent)"/>
+          <path d="M13 33.5C15.8 32 18 31.4 20 31.4C22 31.4 24.2 32 27 33.5" fill="none" stroke="var(--sage)" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Initial Vision</span>
+          <span class="brand-sub" data-i18n="brandSub">Walk Together</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a href="#mission" data-i18n="navMission">Mission</a>
+        <a href="#companions" data-i18n="navCompanions">Companions</a>
+        <a href="#motion" data-i18n="navMotion">In Motion</a>
+        <a href="#perception" data-i18n="navPerception">Perception</a>
+        <a href="#stories" data-i18n="navStories">Stories</a>
+        <a href="#contact" class="nav-cta" data-i18n="navCta">Book a Walk</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="lang-picker" aria-label="Language selector">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+          </svg>
+          <select id="langSelect" aria-label="Select language">
+            <option value="en" selected>EN</option>
+            <option value="zh">中文</option>
+            <option value="ja">日本語</option>
+            <option value="es">ES</option>
+          </select>
+        </label>
+
+        <div class="a11y-tools" role="group" aria-label="Accessibility controls">
+          <button type="button" class="tool-btn" id="fontToggle" aria-pressed="false" title="Toggle larger text">A+</button>
+          <button type="button" class="tool-btn" id="contrastToggle" aria-pressed="false" title="Toggle high contrast" data-i18n="contrastBtn">Contrast</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="hero-media">
+        <img src="images/hero.jpg" alt="A smiling young woman walking peacefully along a sunlit tree-lined sidewalk with a warm-ivory robotic guide dog" class="hero-img">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <svg class="hero-arcs" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="arc arc-1" d="M-120,660 C260,420 560,760 980,480 C1220,320 1380,360 1560,260" fill="none" stroke="rgba(255,232,199,0.28)" stroke-width="1.4"/>
+          <path class="arc arc-2" d="M-80,740 C340,510 680,790 1120,520 C1280,420 1420,440 1540,390" fill="none" stroke="rgba(216,150,96,0.24)" stroke-width="1.2"/>
+          <circle class="pulse-dot" cx="980" cy="480" r="6" fill="rgba(248,205,152,0.55)"/>
+          <circle class="pulse-ring" cx="980" cy="480" r="24" fill="none" stroke="rgba(248,205,152,0.3)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow" data-i18n="heroEyebrow">INITIAL VISION · HUMAN-CENTERED ROBOTICS</p>
+        <h1 class="hero-title" data-i18n-html="heroTitle">
+          Every step,<br>
+          <em>gently seen</em>.
+        </h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Through robotic cats, guide dogs, and humanoid companions, we translate the complexity of every city into tactile reassurance, soft spatial sound, and quiet companionship.
+        </p>
+        <div class="hero-buttons">
+          <a href="#companions" class="btn btn-primary" data-i18n="heroPrimaryBtn">Meet Our Companions</a>
+          <a href="#perception" class="btn btn-ghost" data-i18n="heroSecondaryBtn">Experience Perception</a>
+        </div>
+      </div>
+
+      <a href="#mission" class="scroll-hint" aria-label="Scroll to mission">
+        <span data-i18n="scrollHint">Scroll to explore</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="section mission" id="mission">
+      <div class="container">
+        <div class="mission-grid reveal">
+          <div class="mission-lead">
+            <span class="section-tag" data-i18n="missionTag">01 / Our Mission</span>
+            <h2 class="section-title" data-i18n-html="missionTitle">Technology should never feel cold—<br>it should feel like a steady hand beside you.</h2>
+          </div>
+          <div class="mission-body">
+            <p class="lead-quote" data-i18n="missionQuote">“True freedom isn’t the absence of every obstacle. It’s opening your front door to an unfamiliar street and knowing someone looked ahead—and gently whispers: it’s safe to walk.”</p>
+            <p class="body-copy" data-i18n="missionBody">
+              At Initial Vision, we design for people of every background, language, and city who refuse to let low vision shrink their world. By blending ceramic warmth, calm acoustics, and intuitive robotics, we build trusted companions for cafés, parks, airports, and home.
+            </p>
+          </div>
+        </div>
+
+        <div class="principles-row reveal">
+          <article class="principle-card">
+            <div class="principle-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32">
+                <circle cx="18" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 18.5L16.2 22.5L24 14" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 data-i18n="p1Title">Safety First</h3>
+            <p data-i18n="p1Desc">On-device multimodal sensing spots curbs, puddles, steps, and moving crowds early—slowing smoothly before risk arrives.</p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32">
+                <path d="M18 30C18 30 7 22.8 7 14.5C7 10.6 10.1 7.5 14 7.5C16.2 7.5 18 8.7 18 10.3C18 8.7 19.8 7.5 22 7.5C25.9 7.5 29 10.6 29 14.5C29 22.8 18 30 18 30Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="18" cy="17" r="3" fill="var(--accent)" opacity="0.7"/>
+              </svg>
+            </div>
+            <h3 data-i18n="p2Title">Warm Presence</h3>
+            <p data-i18n="p2Desc">No harsh beeps or sudden jerks. Soft matte shells, quiet joints, and warm spatial audio turn guidance into comfort.</p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32">
+                <circle cx="18" cy="13" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 28C9 22.8 13 19.5 18 19.5C23 19.5 27 22.8 27 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M27 11C28.8 12.2 30 14 30 16" fill="none" stroke="var(--sage)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 data-i18n="p3Title">Respect & Autonomy</h3>
+            <p data-i18n="p3Desc">You always set the destination and pace. Our companions adapt to your rhythm while keeping every choice in your hands.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Companions / Products Section -->
+    <section class="section companions" id="companions">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag" data-i18n="compTag">02 / Our Companions</span>
+            <h2 class="section-title" data-i18n="compTitle">Three forms, one promise—from living rooms to global journeys</h2>
+          </div>
+          <p class="section-sub" data-i18n="compSub">Designed around different environments so every traveler finds the right balance of agility, strength, and care.</p>
+        </div>
+
+        <!-- Interactive Spotlight Switcher -->
+        <div class="companion-tabs" role="tablist" aria-label="Choose a companion">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-companion="cat">
+            <span class="tab-kicker" data-i18n="tabCatKicker">Home · Indoor</span>
+            <span class="tab-name" data-i18n="tabCatName">Initial Mira · Robotic Cat</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-companion="dog">
+            <span class="tab-kicker" data-i18n="tabDogKicker">Streets · All-Terrain</span>
+            <span class="tab-name" data-i18n="tabDogName">Initial Stride · Robotic Dog</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-companion="humanoid">
+            <span class="tab-kicker" data-i18n="tabHumKicker">Hubs · Full-Scenario</span>
+            <span class="tab-name" data-i18n="tabHumName">Initial Dawn · Humanoid</span>
+          </button>
+        </div>
+
+        <div class="spotlight-card reveal" id="spotlightCard" role="tabpanel" aria-live="polite">
+          <div class="spotlight-media">
+            <img id="spotImage" src="images/product-cat.jpg" alt="A hand gently resting beside the matte warm-cream ceramic Initial Mira robotic cat on a sunlit oak table">
+            <span class="media-badge" id="spotBadge">Home & Café · Tactile Emotional Companion</span>
+          </div>
+          <div class="spotlight-info">
+            <p class="spot-en" id="spotEn">INITIAL MIRA · ROBOTIC GUIDE CAT</p>
+            <h3 class="spot-title" id="spotTitle">Initial Mira</h3>
+            <p class="spot-tagline" id="spotTagline">A quiet, agile companion tuned to your calmest daily rhythm.</p>
+            <p class="spot-desc" id="spotDesc">
+              Built for homes, cafés, and familiar transit platforms. Mira gently locates everyday objects, navigates narrow spaces, and eases stress in busy rooms with subtle warm purring vibrations.
+            </p>
+            <div class="spot-tags" id="spotTags">
+              <span>Indoor obstacle sensing</span>
+              <span>Object location cues</span>
+              <span>Warm haptic feedback</span>
+              <span>Whisper-quiet gait</span>
+            </div>
+            <div class="spot-metrics">
+              <div class="metric">
+                <strong id="m1Val">2.8 kg</strong>
+                <span id="m1Label">Featherlight body</span>
+              </div>
+              <div class="metric">
+                <strong id="m2Val">26 dB</strong>
+                <span id="m2Label">Library-quiet motion</span>
+              </div>
+              <div class="metric">
+                <strong id="m3Val">10 h</strong>
+                <span id="m3Label">Daily battery life</span>
+              </div>
+            </div>
+            <a href="#contact" class="text-link" id="spotCta">Book a Mira home demo <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- Overview 3-Card Comparison -->
+        <div class="companion-grid reveal">
+          <article class="mini-card" data-select="cat" tabindex="0" role="button" aria-label="View Initial Mira details">
+            <div class="mini-img-wrap">
+              <img src="images/product-cat.jpg" alt="Initial Mira robotic cat">
+            </div>
+            <div class="mini-content">
+              <span class="mini-role" data-i18n="miniCatRole">Home · Café · Indoor</span>
+              <h4 data-i18n="miniCatTitle">Initial Mira · Robotic Cat</h4>
+              <p data-i18n="miniCatDesc">Glides through tight spaces with gentle warmth and calm tactile reassurance.</p>
+            </div>
+          </article>
+
+          <article class="mini-card" data-select="dog" tabindex="0" role="button" aria-label="View Initial Stride details">
+            <div class="mini-img-wrap">
+              <img src="images/product-dog.jpg" alt="Initial Stride robotic guide dog leading a man across a sunlit crosswalk">
+            </div>
+            <div class="mini-content">
+              <span class="mini-role" data-i18n="miniDogRole">Commute · Parks · All-Weather</span>
+              <h4 data-i18n="miniDogTitle">Initial Stride · Robotic Dog</h4>
+              <p data-i18n="miniDogDesc">Steady across curbs, rain, and crowds—your reliable outdoor navigator.</p>
+            </div>
+          </article>
+
+          <article class="mini-card" data-select="humanoid" tabindex="0" role="button" aria-label="View Initial Dawn details">
+            <div class="mini-img-wrap">
+              <img src="images/product-humanoid.jpg" alt="Initial Dawn humanoid robot guiding an older woman through a sunlit atrium">
+            </div>
+            <div class="mini-content">
+              <span class="mini-role" data-i18n="miniHumRole">Airports · Hospitals · Travel</span>
+              <h4 data-i18n="miniHumTitle">Initial Dawn · Humanoid</h4>
+              <p data-i18n="miniHumDesc">Helps carry bags, press elevators, and narrate complex venues with care.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinematic Motion Reel Section -->
+    <section class="section motion-reel" id="motion">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag" data-i18n="motionTag">03 / In Motion</span>
+            <h2 class="section-title" data-i18n="motionTitle">Guiding through real places, moment by moment</h2>
+          </div>
+          <p class="section-sub" data-i18n="motionSub">A live cinematic story reel showing Mira, Stride, and Dawn moving gently through cafés, city streets, parks, and terminals. Ready for real MP4 footage anytime.</p>
+        </div>
+
+        <div class="cinema-player reveal" id="cinemaPlayer" role="region" aria-label="Dynamic companion guiding reel">
+          <div class="cinema-viewport">
+            <img class="cinema-frame active" src="images/story-black-cafe.jpg" data-scene="0" data-motion="pan-left" alt="Initial Mira robotic cat gently accompanying a smiling Black woman in a sunlit café">
+            <img class="cinema-frame" src="images/product-cat.jpg" data-scene="1" data-motion="zoom-in" alt="Close-up of a hand resting softly beside the Initial Mira robotic cat on a wooden table">
+            <img class="cinema-frame" src="images/hero.jpg" data-scene="2" data-motion="pan-right" alt="Initial Stride robotic dog guiding a smiling young woman down a sunlit Tokyo tree-lined sidewalk">
+            <img class="cinema-frame" src="images/product-dog.jpg" data-scene="3" data-motion="zoom-out" alt="Initial Stride robotic dog leading a man across an autumn city crosswalk">
+            <img class="cinema-frame" src="images/story-black-park.jpg" data-scene="4" data-motion="pan-left" alt="Initial Stride robotic dog walking alongside a smiling Black man on a sunlit London promenade">
+            <img class="cinema-frame" src="images/product-humanoid.jpg" data-scene="5" data-motion="zoom-in" alt="Initial Dawn humanoid robot guiding an older woman through a sunlit museum atrium">
+
+            <div class="cinema-vignette" aria-hidden="true"></div>
+
+            <!-- Subtle floating guidance path arc overlay -->
+            <svg class="cinema-hud" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path class="hud-path" d="M 80 610 Q 460 470 760 510 T 1140 390" fill="none" stroke="rgba(244,200,158,0.42)" stroke-width="2" stroke-dasharray="10 10"/>
+              <circle class="hud-beacon" cx="760" cy="510" r="6" fill="rgba(244,200,158,0.85)"/>
+              <circle class="hud-beacon-ring" cx="760" cy="510" r="18" fill="none" stroke="rgba(244,200,158,0.5)" stroke-width="1.5"/>
+            </svg>
+
+            <div class="cinema-top-bar">
+              <span class="cinema-live-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="cinemaChapter">INITIAL MIRA · CAFÉ</span>
+              </span>
+              <span class="cinema-timecode" id="cinemaTimecode">01 / 06</span>
+            </div>
+
+            <div class="cinema-subtitle-wrap">
+              <p class="cinema-subtitle" id="cinemaSubtitle">Morning light in New York — Mira rests softly beside you, keeping the room calm and readable.</p>
+            </div>
+          </div>
+
+          <!-- Timeline Progress Bars -->
+          <div class="cinema-progress-row" role="tablist" aria-label="Choose scene">
+            <button type="button" class="prog-seg active" data-goto="0" aria-label="Scene 1: Mira Café"><span></span></button>
+            <button type="button" class="prog-seg" data-goto="1" aria-label="Scene 2: Mira Home"><span></span></button>
+            <button type="button" class="prog-seg" data-goto="2" aria-label="Scene 3: Stride Tokyo"><span></span></button>
+            <button type="button" class="prog-seg" data-goto="3" aria-label="Scene 4: Stride Crosswalk"><span></span></button>
+            <button type="button" class="prog-seg" data-goto="4" aria-label="Scene 5: Stride London"><span></span></button>
+            <button type="button" class="prog-seg" data-goto="5" aria-label="Scene 6: Dawn Atrium"><span></span></button>
+          </div>
+
+          <!-- Player Controls -->
+          <div class="cinema-controls">
+            <div class="control-group">
+              <button type="button" class="ctrl-btn" id="cinemaPrev" aria-label="Previous scene">‹</button>
+              <button type="button" class="ctrl-btn ctrl-play" id="cinemaPlayPause" aria-label="Pause reel" aria-pressed="false">❚❚</button>
+              <button type="button" class="ctrl-btn" id="cinemaNext" aria-label="Next scene">›</button>
+            </div>
+
+            <div class="scene-chips">
+              <button type="button" class="chip-btn active" data-jump="0" data-i18n="chipMira">Mira · Cat</button>
+              <button type="button" class="chip-btn" data-jump="2" data-i18n="chipStride">Stride · Dog</button>
+              <button type="button" class="chip-btn" data-jump="5" data-i18n="chipDawn">Dawn · Humanoid</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Perception Visualizer -->
+    <section class="section perception" id="perception">
+      <div class="container">
+        <div class="perception-head reveal">
+          <span class="section-tag tag-light" data-i18n="percTag">03 / Perception</span>
+          <h2 class="section-title title-light" data-i18n-html="percTitle">When the world isn’t seen with eyes,<br>how can it be felt with warmth?</h2>
+          <p class="perception-intro" data-i18n="percIntro">Move your cursor or touch the canvas below. Switch between three sensory languages to feel how Initial Vision transforms raw sensor data into calm, intuitive guidance.</p>
+        </div>
+
+        <div class="canvas-stage reveal">
+          <div class="mode-switcher" role="group" aria-label="Perception mode switcher">
+            <button type="button" class="mode-btn active" data-mode="acoustic" data-i18n="modeAcoustic">Acoustic Flow</button>
+            <button type="button" class="mode-btn" data-mode="tactile" data-i18n="modeTactile">Tactile Pulse</button>
+            <button type="button" class="mode-btn" data-mode="path" data-i18n="modePath">Spatial Path</button>
+          </div>
+          <canvas id="perceptionCanvas" aria-label="Interactive perception visualization canvas"></canvas>
+          <div class="canvas-caption">
+            <span class="caption-dot" aria-hidden="true"></span>
+            <p id="modeCaption"><strong>Acoustic Flow:</strong> Distances to doorways, curbs, and passersby become soft spatial sound ripples that guide you gently without overwhelming your surroundings.</p>
+          </div>
+        </div>
+
+        <!-- A Day With Initial Vision -->
+        <div class="day-timeline reveal">
+          <h3 class="timeline-title" data-i18n="dayTitle">A Day in Gentle Company</h3>
+          <div class="timeline-track">
+            <article class="time-node">
+              <span class="time-stamp" data-i18n="t1Time">07:30 · Morning</span>
+              <h4 data-i18n="t1Title">Mira greets the light</h4>
+              <p data-i18n="t1Desc">A soft purr wakes you gently and helps locate your coffee cup and keys on the table.</p>
+            </article>
+            <article class="time-node">
+              <span class="time-stamp" data-i18n="t2Time">09:00 · Commute</span>
+              <h4 data-i18n="t2Title">Stride crosses the avenue</h4>
+              <p data-i18n="t2Desc">Reads traffic lights and street work early, leading you smoothly to your stop.</p>
+            </article>
+            <article class="time-node">
+              <span class="time-stamp" data-i18n="t3Time">14:30 · Journey</span>
+              <h4 data-i18n="t3Title">Dawn guides the terminal</h4>
+              <p data-i18n="t3Desc">Updates your gate calmly, presses elevator buttons, and helps carry your bag.</p>
+            </article>
+            <article class="time-node">
+              <span class="time-stamp" data-i18n="t4Time">21:00 · Home</span>
+              <h4 data-i18n="t4Title">Warmth waits by the door</h4>
+              <p data-i18n="t4Desc">Your companion settles softly onto its charging mat, ready for tomorrow’s walk.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Community & Human Stories -->
+    <section class="section stories" id="stories">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag" data-i18n="storiesTag">04 / Global Community</span>
+            <h2 class="section-title" data-i18n="storiesTitle">Designed with people from every city and walk of life</h2>
+          </div>
+          <p class="section-sub" data-i18n="storiesSub">Illustrative co-design stories reflecting how diverse travelers across continents envision independent mobility.</p>
+        </div>
+
+        <!-- Diverse Global Visual Strip -->
+        <div class="global-gallery reveal">
+          <figure class="gallery-card">
+            <img src="images/story-black-park.jpg" alt="A smiling Black visually impaired man walking through a sunlit park with the Initial Stride robotic guide dog">
+            <figcaption>
+              <strong>Marcus</strong>
+              <span data-i18n="gal1City">London · Initial Stride</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="images/story-black-cafe.jpg" alt="A smiling Black visually impaired young woman gently touching the Initial Mira robotic cat inside a sunlit café">
+            <figcaption>
+              <strong>Amara</strong>
+              <span data-i18n="gal2City">New York · Initial Mira</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="images/product-humanoid.jpg" alt="A smiling White older woman walking beside the Initial Dawn humanoid robot in a bright museum atrium">
+            <figcaption>
+              <strong>Eleanor</strong>
+              <span data-i18n="gal3City">Zurich · Initial Dawn</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="images/hero.jpg" alt="A smiling East Asian young woman walking along a sunlit street with Initial Stride">
+            <figcaption>
+              <strong>Mei</strong>
+              <span data-i18n="gal4City">Tokyo · Initial Stride</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="stories-grid reveal">
+          <article class="story-card">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="story-text" data-i18n="q1Text">I used to ask friends to walk new routes with me twice. Now Stride pauses smoothly at the curb, gives one gentle pulse, and I know the scent of fresh coffee is just ten steps ahead.</p>
+            <div class="story-author">
+              <div class="author-avatar" aria-hidden="true">M</div>
+              <div>
+                <strong data-i18n="q1Name">Marcus Reid</strong>
+                <span data-i18n="q1Role">Sound Designer · London</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-card story-card-accent">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="story-text" data-i18n="q2Text">What moved me most wasn’t how smart Mira is—it’s how calm she feels. Resting beside my laptop with a soft warm purr, she makes unfamiliar cafés feel like home.</p>
+            <div class="story-author">
+              <div class="author-avatar" aria-hidden="true">A</div>
+              <div>
+                <strong data-i18n="q2Name">Amara Okafor</strong>
+                <span data-i18n="q2Role">Accessibility Writer · New York</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="story-text" data-i18n="q3Text">My mother stopped visiting galleries because crowded stations exhausted her. With Dawn beside her, she flew across the country last autumn—and smiled the whole way home.</p>
+            <div class="story-author">
+              <div class="author-avatar" aria-hidden="true">E</div>
+              <div>
+                <strong data-i18n="q3Name">Eleanor Hoffmann</strong>
+                <span data-i18n="q3Role">Retired Teacher · Zurich</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design Philosophy Section -->
+    <section class="section philosophy" id="philosophy">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag" data-i18n="philTag">05 / Design Philosophy</span>
+            <h2 class="section-title" data-i18n="philTitle">Quiet the engineering, amplify the humanity</h2>
+          </div>
+        </div>
+
+        <div class="craft-grid reveal">
+          <article class="craft-item">
+            <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+              <rect x="6" y="10" width="28" height="20" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M13 20C15 16.5 25 16.5 27 20" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <h3 data-i18n="c1Title">Soft Organic Forms</h3>
+            <p data-i18n="c1Desc">Matte ceramic-inspired shells and woven textiles replace harsh plastic, blending naturally into homes and public spaces.</p>
+          </article>
+
+          <article class="craft-item">
+            <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+              <circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <circle cx="20" cy="20" r="6" fill="none" stroke="var(--sage)" stroke-width="1.6"/>
+              <circle cx="20" cy="20" r="2" fill="var(--accent)"/>
+            </svg>
+            <h3 data-i18n="c2Title">Whisper-Quiet Motion</h3>
+            <p data-i18n="c2Desc">Custom-tuned actuators and cushioned feet keep every step soft on wood, tile, and busy city sidewalks.</p>
+          </article>
+
+          <article class="craft-item">
+            <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+              <path d="M20 6L31 11V20C31 27 26 32.5 20 35C14 32.5 9 27 9 20V11L20 6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M15.5 20L18.8 23.2L25 16.8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 data-i18n="c3Title">Privacy-First Sensing</h3>
+            <p data-i18n="c3Desc">Navigation and obstacle understanding run locally on-device—protecting both our users and everyone around them.</p>
+          </article>
+
+          <article class="craft-item">
+            <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+              <circle cx="14" cy="18" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="26" cy="18" r="5" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+              <path d="M10 30C11.5 25.5 14 24 20 24C26 24 28.5 25.5 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h3 data-i18n="c4Title">Global Co-Design</h3>
+            <p data-i18n="c4Desc">Every handle curve and voice chime is shaped alongside blind travelers, guide-dog trainers, and families worldwide.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Experience Section -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-left">
+            <span class="section-tag" data-i18n="contactTag">06 / Connect & Experience</span>
+            <h2 class="section-title" data-i18n-html="contactTitle">Would you like to walk<br>a calm route with us?</h2>
+            <p class="body-copy" data-i18n="contactDesc">
+              Whether you’re a family curious to try a companion, a mobility nonprofit, or an airport or hospital partner anywhere in the world, we’d love to hear from you.
+            </p>
+            <div class="contact-meta">
+              <p><span data-i18n="contactEmailLabel">Email: </span><a href="mailto:hello@initialvision.example">hello@initialvision.example</a></p>
+              <p><span data-i18n="contactStudiosLabel">Studios: </span><span data-i18n="contactStudiosVal">London · New York · Tokyo · Shanghai</span></p>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <label for="userName" data-i18n="labelName">Your name</label>
+              <input type="text" id="userName" name="userName" data-i18n-placeholder="phName" placeholder="e.g., Alex Morgan" required>
+            </div>
+            <div class="form-row">
+              <label for="userContact" data-i18n="labelContact">Email or phone</label>
+              <input type="text" id="userContact" name="userContact" data-i18n-placeholder="phContact" placeholder="How we can gently reach you" required>
+            </div>
+            <div class="form-row">
+              <label for="interest" data-i18n="labelInterest">Companion of interest</label>
+              <select id="interest" name="interest">
+                <option value="cat" data-i18n="optCat">Initial Mira · Robotic Cat (Home & indoor)</option>
+                <option value="dog" data-i18n="optDog">Initial Stride · Robotic Dog (All-terrain outdoor)</option>
+                <option value="humanoid" data-i18n="optHum">Initial Dawn · Humanoid (Full-scenario travel)</option>
+                <option value="partner" data-i18n="optPartner">Nonprofit / institutional partnership</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="userNote" data-i18n="labelNote">Note (optional)</label>
+              <textarea id="userNote" name="userNote" rows="3" data-i18n-placeholder="phNote" placeholder="Your city, preferred language, or daily routes"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="submitBtn">Request a Gentle Demo</button>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-light">
+          <svg class="brand-mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+            <path d="M4 21C8.8 12.2 14.5 9 20 9C25.5 9 31.2 12.2 36 21C31.2 28.8 25.5 31 20 31C14.5 31 8.8 28.8 4 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="5.5" fill="none" stroke="#E0A574" stroke-width="1.8"/>
+            <circle cx="20" cy="20" r="2.2" fill="#E0A574"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Initial Vision</span>
+            <span class="brand-sub" data-i18n="footerTagline">Every step, gently seen</span>
+          </span>
+        </a>
+        <p class="footer-poetic" data-i18n="footerPoetic">May every journey toward the horizon carry a quiet light of reassurance.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#mission" data-i18n="navMission">Mission</a>
+        <a href="#companions" data-i18n="navCompanions">Companions</a>
+        <a href="#perception" data-i18n="navPerception">Perception</a>
+        <a href="#stories" data-i18n="navStories">Stories</a>
+        <a href="#philosophy" data-i18n="navPhilosophy">Design</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Initial Vision. <span data-i18n="footerRights">All rights reserved.</span></p>
+      <p data-i18n="footerBottomNote">Warm embodied robotics · Designed for accessible mobility worldwide</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
