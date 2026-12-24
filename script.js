@@ -136,6 +136,8 @@ const I18N = {
     phNote: "Your city, preferred language, or daily routes",
     submitBtn: "Request a Gentle Demo",
     formError: "Please share your name and contact details so we can reach you.",
+    formSending: "Sending your message…",
+    formNetworkError: "Could not reach the server right now. Please try again in a moment.",
     formSuccess: "Thank you, {name}. We received your interest in {interest} and will reach out to {contact} within one business day.",
     footerTagline: "Every step, gently seen",
     footerPoetic: "May every journey toward the horizon carry a quiet light of reassurance.",
@@ -309,6 +311,8 @@ const I18N = {
     phNote: "您所在的城市、偏好的语言或日常出行路线",
     submitBtn: "提交预约，静候微光",
     formError: "请填写您的称呼和联系方式，方便我们温柔联络您。",
+    formSending: "正在温柔提交中…",
+    formNetworkError: "暂时无法连接到服务器，请稍后再试。",
     formSuccess: "谢谢你，{name}。我们已收到你对「{interest}」的预约意向，将在 1 个工作日内通过 {contact} 与你联系。",
     footerTagline: "让每一步，都被温柔看见",
     footerPoetic: "愿每一双走向远方的眼睛，都拥有安心的微光。",
@@ -482,6 +486,8 @@ const I18N = {
     phNote: "お住まいの都市やご希望の体験内容",
     submitBtn: "体験を申し込む",
     formError: "お名前とご連絡先をご入力ください。",
+    formSending: "送信しています…",
+    formNetworkError: "サーバーに接続できませんでした。しばらくしてから再度お試しください。",
     formSuccess: "{name}様、ありがとうございます。「{interest}」のお問い合わせを受け付けました。1営業日以内に {contact} へご連絡します。",
     footerTagline: "すべての歩みに、やさしいまなざしを",
     footerPoetic: "遠くを目指すその一歩に、いつも静かな安心の光がありますように。",
@@ -655,6 +661,8 @@ const I18N = {
     phNote: "Tu ciudad, idioma preferido o rutas habituales",
     submitBtn: "Solicitar demostración",
     formError: "Por favor indica tu nombre y datos de contacto.",
+    formSending: "Enviando tu mensaje…",
+    formNetworkError: "No pudimos conectar con el servidor. Inténtalo de nuevo en un momento.",
     formSuccess: "Gracias, {name}. Recibimos tu interés en {interest} y te escribiremos a {contact} en un día laborable.",
     footerTagline: "Cada paso, visto con ternura",
     footerPoetic: "Que cada viaje hacia el horizonte lleve una luz serena de confianza.",
@@ -1188,17 +1196,20 @@ function initPerceptionCanvas() {
   requestAnimationFrame(render);
 }
 
-/* ---------- Friendly Consultation Form ---------- */
+/* ---------- Friendly Consultation Form (Cloudflare D1 /api/messages) ---------- */
 function initContactForm() {
   const form = document.getElementById("contactForm");
   const feedback = document.getElementById("formFeedback");
   if (!form || !feedback) return;
 
-  form.addEventListener("submit", (e) => {
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const dict = I18N[currentLang];
     const name = form.userName.value.trim();
     const contact = form.userContact.value.trim();
+    const note = form.userNote.value.trim();
     const sel = form.interest;
     const interestLabel = sel.options[sel.selectedIndex].textContent;
 
@@ -1208,11 +1219,39 @@ function initContactForm() {
       return;
     }
 
-    feedback.style.color = "var(--sage)";
-    feedback.textContent = dict.formSuccess
-      .replace("{name}", name)
-      .replace("{interest}", interestLabel)
-      .replace("{contact}", contact);
-    form.reset();
+    feedback.style.color = "var(--ink-muted)";
+    feedback.textContent = dict.formSending;
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const res = await fetch("/api/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          contact,
+          interest: interestLabel,
+          note,
+          lang: currentLang
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Request failed");
+      }
+
+      feedback.style.color = "var(--sage)";
+      feedback.textContent = dict.formSuccess
+        .replace("{name}", name)
+        .replace("{interest}", interestLabel)
+        .replace("{contact}", contact);
+      form.reset();
+    } catch (_) {
+      feedback.style.color = "#A96034";
+      feedback.textContent = dict.formNetworkError;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
