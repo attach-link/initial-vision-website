@@ -7,11 +7,13 @@
  */
 
 const ALLOWED_LANGS = new Set(["en", "zh", "ja", "es"]);
+const ALLOWED_INTERESTS = new Set(["cat", "dog", "humanoid", "partner"]);
+const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const MAX_BODY_BYTES = 8192;
+const MAX_TURNSTILE_TOKEN_CHARS = 2048;
 const LIMITS = {
   name: 120,
   contact: 180,
-  interest: 160,
   note: 1200
 };
 
@@ -84,6 +86,21 @@ function parseBearerToken(request) {
   return match ? match[1].trim() : "";
 }
 
+async function verifyTurnstile(secret, token, remoteIp) {
+  const form = new URLSearchParams();
+  form.set("secret", secret);
+  form.set("response", token);
+  if (remoteIp) form.set("remoteip", remoteIp);
+
+  const res = await fetch(TURNSTILE_VERIFY_URL, {
+    method: "POST",
+    body: form
+  });
+  if (!res.ok) return false;
+  const data = await res.json().catch(() => null);
+  return Boolean(data && data.success === true);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -132,6 +149,35 @@ export default {
             return jsonResponse({ ok: false, error: "JSON body must be an object." }, 400);
           }
 
+          // Honeypot anti-spam field: real users leave this empty.
+          const honeypotRes = readStringField(body, "website", { defaultValue: "" });
+          if (honeypotRes.error) return jsonResponse({ ok: false, error: honeypotRes.error }, 400);
+          if (honeypotRes.value.length > 0) {
+            return jsonResponse({ ok: true, id: null }, 201);
+          }
+
+          // Optional Cloudflare Turnstile verification (active only when secret is configured).
+          const turnstileSecret = typeof env.TURNSTILE_SECRET_KEY === "string"
+            ? env.TURNSTILE_SECRET_KEY.trim()
+            : "";
+          if (turnstileSecret) {
+            const tokenRes = readStringField(body, "turnstileToken", { required: true });
+            if (tokenRes.error || tokenRes.value.length > MAX_TURNSTILE_TOKEN_CHARS) {
+              return jsonResponse({ ok: false, error: "Verification failed." }, 403);
+            }
+            const remoteIp = request.headers.get("CF-Connecting-IP") || "";
+            let verified = false;
+            try {
+              verified = await verifyTurnstile(turnstileSecret, tokenRes.value, remoteIp);
+            } catch (verifyErr) {
+              console.error("Turnstile verification error:", verifyErr);
+              return jsonResponse({ ok: false, error: "Verification service unavailable." }, 503);
+            }
+            if (!verified) {
+              return jsonResponse({ ok: false, error: "Verification failed." }, 403);
+            }
+          }
+
           const nameRes = readStringField(body, "name", { required: true });
           if (nameRes.error) return jsonResponse({ ok: false, error: nameRes.error }, 400);
           if (nameRes.value.length > LIMITS.name) {
@@ -146,8 +192,9 @@ export default {
 
           const interestRes = readStringField(body, "interest", { required: true });
           if (interestRes.error) return jsonResponse({ ok: false, error: interestRes.error }, 400);
-          if (interestRes.value.length > LIMITS.interest) {
-            return jsonResponse({ ok: false, error: `interest must be at most ${LIMITS.interest} characters.` }, 400);
+          const interest = interestRes.value.toLowerCase();
+          if (!ALLOWED_INTERESTS.has(interest)) {
+            return jsonResponse({ ok: false, error: "Invalid interest value." }, 400);
           }
 
           const noteRes = readStringField(body, "note", { defaultValue: "" });
@@ -167,7 +214,7 @@ export default {
             `INSERT INTO messages (name, contact, interest, note, lang)
              VALUES (?, ?, ?, ?, ?)`
           )
-            .bind(nameRes.value, contactRes.value, interestRes.value, noteRes.value, lang)
+            .bind(nameRes.value, contactRes.value, interest, noteRes.value, lang)
             .run();
 
           return jsonResponse({ ok: true, id: result.meta?.last_row_id ?? null }, 201);

@@ -138,6 +138,7 @@ const I18N = {
     formError: "Please share your name and contact details so we can reach you.",
     formSending: "Sending your message…",
     formNetworkError: "Could not reach the server right now. Please try again in a moment.",
+    formVerifyError: "Please complete the human verification and try again.",
     formSuccess: "Thank you, {name}. We received your interest in {interest} and will reach out to {contact} within one business day.",
     footerTagline: "Every step, gently seen",
     footerPoetic: "May every journey toward the horizon carry a quiet light of reassurance.",
@@ -313,6 +314,7 @@ const I18N = {
     formError: "请填写您的称呼和联系方式，方便我们温柔联络您。",
     formSending: "正在温柔提交中…",
     formNetworkError: "暂时无法连接到服务器，请稍后再试。",
+    formVerifyError: "请先完成人机验证后再提交。",
     formSuccess: "谢谢你，{name}。我们已收到你对「{interest}」的预约意向，将在 1 个工作日内通过 {contact} 与你联系。",
     footerTagline: "让每一步，都被温柔看见",
     footerPoetic: "愿每一双走向远方的眼睛，都拥有安心的微光。",
@@ -488,6 +490,7 @@ const I18N = {
     formError: "お名前とご連絡先をご入力ください。",
     formSending: "送信しています…",
     formNetworkError: "サーバーに接続できませんでした。しばらくしてから再度お試しください。",
+    formVerifyError: "認証を完了してから再度お試しください。",
     formSuccess: "{name}様、ありがとうございます。「{interest}」のお問い合わせを受け付けました。1営業日以内に {contact} へご連絡します。",
     footerTagline: "すべての歩みに、やさしいまなざしを",
     footerPoetic: "遠くを目指すその一歩に、いつも静かな安心の光がありますように。",
@@ -663,6 +666,7 @@ const I18N = {
     formError: "Por favor indica tu nombre y datos de contacto.",
     formSending: "Enviando tu mensaje…",
     formNetworkError: "No pudimos conectar con el servidor. Inténtalo de nuevo en un momento.",
+    formVerifyError: "Por favor completa la verificación e inténtalo de nuevo.",
     formSuccess: "Gracias, {name}. Recibimos tu interés en {interest} y te escribiremos a {contact} en un día laborable.",
     footerTagline: "Cada paso, visto con ternura",
     footerPoetic: "Que cada viaje hacia el horizonte lleve una luz serena de confianza.",
@@ -1211,7 +1215,21 @@ function initContactForm() {
     const contact = form.userContact.value.trim();
     const note = form.userNote.value.trim();
     const sel = form.interest;
+    const interestCode = sel.value;
     const interestLabel = sel.options[sel.selectedIndex].textContent;
+    const website = form.website ? form.website.value : "";
+    const turnstileInput = form.querySelector('input[name="cf-turnstile-response"]');
+    const payload = {
+      name,
+      contact,
+      interest: interestCode,
+      note,
+      lang: currentLang,
+      website
+    };
+    if (turnstileInput && turnstileInput.value) {
+      payload.turnstileToken = turnstileInput.value;
+    }
 
     if (!name || !contact) {
       feedback.style.color = "#A96034";
@@ -1227,16 +1245,15 @@ function initContactForm() {
       const res = await fetch("/api/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          contact,
-          interest: interestLabel,
-          note,
-          lang: currentLang
-        })
+        body: JSON.stringify(payload)
       });
 
       const data = await res.json().catch(() => ({}));
+      if (res.status === 403) {
+        feedback.style.color = "#A96034";
+        feedback.textContent = dict.formVerifyError;
+        return;
+      }
       if (!res.ok || !data.ok) {
         throw new Error(data.error || "Request failed");
       }
@@ -1247,6 +1264,9 @@ function initContactForm() {
         .replace("{interest}", interestLabel)
         .replace("{contact}", contact);
       form.reset();
+      if (window.turnstile && typeof window.turnstile.reset === "function") {
+        window.turnstile.reset();
+      }
     } catch (_) {
       feedback.style.color = "#A96034";
       feedback.textContent = dict.formNetworkError;

@@ -548,6 +548,11 @@
               <label for="userNote" data-i18n="labelNote">Note (optional)</label>
               <textarea id="userNote" name="userNote" rows="3" maxlength="1200" data-i18n-placeholder="phNote" placeholder="Your city, preferred language, or daily routes"></textarea>
             </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="userWebsite">Website</label>
+              <input type="text" id="userWebsite" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <!-- Optional Turnstile widget: add Cloudflare script + <div class="cf-turnstile" data-sitekey="YOUR_SITE_KEY"></div> here after creating a widget -->
             <button type="submit" class="btn btn-primary btn-full" data-i18n="submitBtn">Request a Gentle Demo</button>
             <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
           </form>
