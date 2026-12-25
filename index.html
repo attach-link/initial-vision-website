@@ -328,7 +328,7 @@
     <section class="section perception" id="perception">
       <div class="container">
         <div class="perception-head reveal">
-          <span class="section-tag tag-light" data-i18n="percTag">03 / Perception</span>
+          <span class="section-tag tag-light" data-i18n="percTag">04 / Perception</span>
           <h2 class="section-title title-light" data-i18n-html="percTitle">When the world isn’t seen with eyes,<br>how can it be felt with warmth?</h2>
           <p class="perception-intro" data-i18n="percIntro">Move your cursor or touch the canvas below. Switch between three sensory languages to feel how Initial Vision transforms raw sensor data into calm, intuitive guidance.</p>
         </div>
@@ -380,7 +380,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-tag" data-i18n="storiesTag">04 / Global Community</span>
+            <span class="section-tag" data-i18n="storiesTag">05 / Global Community</span>
             <h2 class="section-title" data-i18n="storiesTitle">Designed with people from every city and walk of life</h2>
           </div>
           <p class="section-sub" data-i18n="storiesSub">Illustrative co-design stories reflecting how diverse travelers across continents envision independent mobility.</p>
@@ -463,7 +463,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-tag" data-i18n="philTag">05 / Design Philosophy</span>
+            <span class="section-tag" data-i18n="philTag">06 / Design Philosophy</span>
             <h2 class="section-title" data-i18n="philTitle">Quiet the engineering, amplify the humanity</h2>
           </div>
         </div>
@@ -515,7 +515,7 @@
       <div class="container">
         <div class="contact-card reveal">
           <div class="contact-left">
-            <span class="section-tag" data-i18n="contactTag">06 / Connect & Experience</span>
+            <span class="section-tag" data-i18n="contactTag">07 / Connect & Experience</span>
             <h2 class="section-title" data-i18n-html="contactTitle">Would you like to walk<br>a calm route with us?</h2>
             <p class="body-copy" data-i18n="contactDesc">
               Whether you’re a family curious to try a companion, a mobility nonprofit, or an airport or hospital partner anywhere in the world, we’d love to hear from you.
@@ -529,11 +529,11 @@
           <form class="contact-form" id="contactForm" novalidate>
             <div class="form-row">
               <label for="userName" data-i18n="labelName">Your name</label>
-              <input type="text" id="userName" name="userName" data-i18n-placeholder="phName" placeholder="e.g., Alex Morgan" required>
+              <input type="text" id="userName" name="userName" maxlength="120" data-i18n-placeholder="phName" placeholder="e.g., Alex Morgan" required>
             </div>
             <div class="form-row">
               <label for="userContact" data-i18n="labelContact">Email or phone</label>
-              <input type="text" id="userContact" name="userContact" data-i18n-placeholder="phContact" placeholder="How we can gently reach you" required>
+              <input type="text" id="userContact" name="userContact" maxlength="180" data-i18n-placeholder="phContact" placeholder="How we can gently reach you" required>
             </div>
             <div class="form-row">
               <label for="interest" data-i18n="labelInterest">Companion of interest</label>
@@ -546,7 +546,7 @@
             </div>
             <div class="form-row">
               <label for="userNote" data-i18n="labelNote">Note (optional)</label>
-              <textarea id="userNote" name="userNote" rows="3" data-i18n-placeholder="phNote" placeholder="Your city, preferred language, or daily routes"></textarea>
+              <textarea id="userNote" name="userNote" rows="3" maxlength="1200" data-i18n-placeholder="phNote" placeholder="Your city, preferred language, or daily routes"></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full" data-i18n="submitBtn">Request a Gentle Demo</button>
             <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
